@@ -975,12 +975,12 @@ ppt.avg <- do.call(rbind, avgPrecip)
 wvdm.avg <- do.call(rbind, avgwvdm)
 
 erbr.climate.monthly <- ppt.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
@@ -991,18 +991,14 @@ erbr.climate.monthly <- ppt.avg %>%
   pivot_wider(names_from = c(Variable,season), values_from = Value) %>%
   dplyr::rename(Year = Prev12)
 
-## Check running up to Prev12
-table(erbr.climate.monthly$Year, erbr.climate.monthly$Month)
-
-
 erbr.climate.monthly.tmin <- mins.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.tmin$Year, erbr.climate.monthly.tmin$Month) # missing December 2021
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1015,13 +1011,13 @@ erbr.climate.monthly.tmin <- mins.avg %>%
   dplyr::rename(Year = Prev12)
 
 erbr.climate.monthly.tmax <- maxs.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.tmin$Year, erbr.climate.monthly.tmin$Month) # missing December 2021
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1034,13 +1030,13 @@ erbr.climate.monthly.tmax <- maxs.avg %>%
   dplyr::rename(Year = Prev12)
 
 erbr.climate.monthly.wvdm <- wvdm.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.wvdm$Year, erbr.climate.monthly.wvdm$Month) 
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1056,18 +1052,18 @@ erbr.seasons <- erbr.climate.monthly %>%
   left_join(erbr.climate.monthly.tmin, by = "Year") %>%
   left_join(erbr.climate.monthly.tmax, by = "Year") %>%
   left_join(erbr.climate.monthly.wvdm, by = "Year") %>%
-  filter(Year < 2023 & Year > 2003)
+  filter(Year < currentyr+1 & Year > 2003)
 
 save(erbr.seasons, file = paste("C:/Users/deprengm/Denver Botanic Gardens/Conservation - General/AllProjectsBySpecies/Eriogonum-brandegeei/Eriogonum-brandegeei_AnnualReports/",currentyr,"_Eriogonum-brandegeei/erbrseasons.Rdata", sep=""))
 
 wbdm.long <- wvdm.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.wvdm$Year, erbr.climate.monthly.wvdm$Month) 
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1076,13 +1072,13 @@ wbdm.long <- wvdm.avg %>%
   dplyr::summarise(Value = mean(data), .groups = "keep")
 
 max.long <- maxs.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.tmin$Year, erbr.climate.monthly.tmin$Month) # missing December 2021
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1091,13 +1087,13 @@ max.long <- maxs.avg %>%
   dplyr::summarise(Value = mean(data), .groups = "keep") 
 
 tmin.long <- mins.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   # table(erbr.climate.monthly.tmin$Year, erbr.climate.monthly.tmin$Month) # missing December 2021
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   # mutate(season = "winter") %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
@@ -1106,12 +1102,12 @@ tmin.long <- mins.avg %>%
   dplyr::summarise(Value = mean(data), .groups = "keep") 
 
 ppt.long <- ppt.avg %>%
-  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-10,nchar(date)-6)),
-         Month = as.numeric(substr(date, (nchar(date)+1)-6, nchar(date)-4)),
+  mutate(Year = as.numeric(substr(date,  (nchar(date)+1)-6,nchar(date)-2)),
+         Month = as.numeric(substr(date, (nchar(date)+1)-2, nchar(date))),
          # Make previous 12 months match year (previous to August survey)
          Prev12 = ifelse(Month > 7, Year+1, Year)) %>%
   #extract the climate variable name from the prism long name
-  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA,NA)) %>%
+  separate(date, sep = "_", into = c(NA,"Variable",NA,NA,NA)) %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
