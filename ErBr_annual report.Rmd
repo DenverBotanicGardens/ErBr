@@ -1075,6 +1075,8 @@ wbdm.long <- wvdm.avg %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
+  filter(!(Year == 1986 & season == "winter")) %>%
+  filter(Prev12 != (currentyr+1)) %>%
   group_by(season, Prev12, Variable) %>%
   dplyr::summarise(Value = mean(data), .groups = "keep")
 
@@ -1090,6 +1092,8 @@ max.long <- maxs.avg %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
+  filter(!(Year == 1986 & season == "winter")) %>%
+  filter(Prev12 != (currentyr+1)) %>%
   group_by(season, Prev12, Variable) %>%
   dplyr::summarise(Value = mean(data), .groups = "keep") 
 
@@ -1105,6 +1109,8 @@ tmin.long <- mins.avg %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
+  filter(!(Year == 1986 & season == "winter")) %>%
+  filter(Prev12 != (currentyr+1)) %>%
   group_by(season, Prev12, Variable) %>%
   dplyr::summarise(Value = mean(data), .groups = "keep") 
 
@@ -1118,6 +1124,8 @@ ppt.long <- ppt.avg %>%
   mutate(season = case_when(Month %in% c(1:3,12) ~ "winter",
                             Month>=8 & Month<=11 ~ "fall",
                             Month>=4 & Month<=7 ~ "summer")) %>%
+  filter(!(Year == 1986 & season == "winter")) %>%
+  filter(Prev12 != (currentyr+1)) %>%
   group_by(season, Prev12, Variable) %>%
   dplyr::summarise(Value = sum(data), .groups = "keep")
 
