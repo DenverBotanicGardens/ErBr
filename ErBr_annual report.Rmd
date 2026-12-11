@@ -70,7 +70,7 @@ erbr.summary %>%
 # Discussion
 ### our demographic monitoring of Erbr spanning 
 length(2004:currentyr)
-
+length(unique(erbr.raw$Year))
 
 #Table 1
 erbr.summary[erbr.summary$Year == currentyr,]
@@ -106,7 +106,7 @@ ggsave(filename = paste("C:/Users/deprengm/Denver Botanic Gardens/Conservation -
                  fun.min = function(x) mean(x) - std.error(x),
                  fun.max = function(x) mean(x) + std.error(x),
                  geom = "point")+
-    stat_summary(fun = mean,
+    stat_summary(fun = mean, position=position_dodge(width=0.5),
                  geom = "line")+
     theme_bw() +
     ylab("Average rosettes per transect")+
@@ -227,9 +227,12 @@ ggplot( aes(Year, SumOfRosettes, color = Site, linetype = as.factor(Transect)))+
 # Figure 4
 ```{r}
 
+
+
 erbr.summary %>%
   mutate(drought = case_when(Year >= 2011 ~ "post",
                                  Year < 2011 ~ "pre")) %>%
+  mutate(drought = factor(drought, levels = c("pre","post"))) %>%
   group_by(Site, drought) %>%
   mutate(SumOfRosettesmean = mean(SumOfRosettes), SD= sd(SumOfRosettes), SE = std.error(SumOfRosettes)) %>%
 ggplot( aes(drought,SumOfRosettesmean, colour = Site))+
@@ -237,7 +240,7 @@ ggplot( aes(drought,SumOfRosettesmean, colour = Site))+
   geom_errorbar(aes(ymax=SumOfRosettesmean + SE, ymin=SumOfRosettesmean - SE), width=0.1, position = position_dodge(width = 0.1))+
   theme_bw()+
   xlab("Drought conditions (2011-2013)")+
-  ylab("Average rosettes")+
+  ylab("Average rosettes per transect")+
   scale_color_manual(values=c("black","grey70"),
                      labels = c("Garden Park East","Garden Park West"))+
   scale_shape_manual(values=c(1,2),
@@ -286,7 +289,7 @@ ggplot(  aes(Year, scale_value, color = Variable))+
 width=250, height=125,units='mm', dpi=300)
 
 
-# Lowest precip in 2011? and consistantly high vpdmax across seasons
+# Lowest precip in 2011? and consistently high vpdmax across seasons
 climate.long %>%
   group_by(Variable) %>%
   mutate(scale_value = scale(Value)) %>%
@@ -416,7 +419,8 @@ fig5c <- ggplot(erbr.summary, aes(Year,InflperArea,colour = Site, shape = Site))
   theme(legend.justification=c(1,1), legend.position=c(1,1), legend.background = element_blank()) 
 
 
-ggsave(filename = paste("Q:/Research/All_Projects_by_Species/Eriogonum SPECIES/Eriogonum_brandegeei/",currentyr,"_ErBr/Fig5abc.jpg", sep=""), 
+ggsave(filename = paste("C:/Users/deprengm/Denver Botanic Gardens/Conservation - General/AllProjectsBySpecies/Eriogonum-brandegeei/Eriogonum-brandegeei_AnnualReports/",
+                        currentyr,"_Eriogonum-brandegeei/Fig5abc.jpg", sep=""), 
        (fig5a | fig5b)/(fig5c | plot_spacer()),
  width=240, height=200,units='mm', dpi=300)
 
@@ -573,7 +577,7 @@ lm11 <- glmer(SumOfRosettes ~ tmin_fall + vpdmax_winter + (1|Site),
 lm12 <- glmer(SumOfRosettes ~  vpdmax_fall * vpdmax_summer + (1|Site), 
               data = erbr.lms, family = poisson(link = "log"))
 lm13 <- glmer(SumOfRosettes ~  vpdmax_fall * tmin_fall + (1|Site), 
-              data = erbr.lms, family = poisson(link = "log"))
+              data = erbr.lms, family = poisson(link = "log"))  #* best fit in 2026
 lm14 <- glmer(SumOfRosettes ~  vpdmax_fall * vpdmax_winter + (1|Site), 
               data = erbr.lms, family = poisson(link = "log"))
 lm15 <- glmer(SumOfRosettes ~ vpdmax_summer * tmin_fall + (1|Site), 
@@ -607,15 +611,17 @@ evidence(lm.results)
 ## correct standard error? Compare with quasipoisson can't with glmer
 # lm1a <- glmer(SumOfRosettes ~ vpdmax_fall + vpdmax_summer + tmin_fall + vpdmax_winter + (1|SiteTran), 
 #               data = erbr.lms, family = quasipoisson(link = "log"))
-plot_summs(lm1, lm18, scale = TRUE, plot.distributions = TRUE)
-effect_plot(lm1, pred = vpdmax_fall, interval = TRUE)
+# plot_summs(lm1, lm18, scale = TRUE, plot.distributions = TRUE)
+plot_summs(lm13, scale = TRUE, plot.distributions = TRUE)
+# effect_plot(lm1, pred = vpdmax_fall, interval = TRUE)
+effect_plot(lm13, pred = vpdmax_fall, interval = TRUE)
 ## predictions generated
-vpdw <- effect_plot(lm1, pred = vpdmax_winter, 
+vpdw <- effect_plot(lm13, pred = vpdmax_fall, 
                     y.label = "Count of Rosettes per transect", 
-                    x.label = "Winter vpdmax", interval = TRUE, plot.points = TRUE) ## plots actual data points
-tmf <- effect_plot(lm1, pred = tmin_fall, interval = TRUE, plot.points = TRUE)
-vpdf <- effect_plot(lm1, pred = vpdmax_fall, interval = TRUE, plot.points = TRUE)
-vpds <- effect_plot(lm1, pred = vpdmax_summer, interval = TRUE, plot.points = TRUE)
+                    x.label = "Fall vpdmax", interval = TRUE, plot.points = TRUE) ## plots actual data points
+tmf <- effect_plot(lm13, pred = tmin_fall, interval = TRUE, plot.points = TRUE)
+vpdf <- effect_plot(lm13, pred = vpdmax_fall, interval = TRUE, plot.points = TRUE)
+vpds <- effect_plot(lm13, pred = vpdmax_summer, interval = TRUE, plot.points = TRUE)
 
 (vpdw + vpdf) / (vpds + tmf)
 ```
@@ -625,16 +631,16 @@ vpds <- effect_plot(lm1, pred = vpdmax_summer, interval = TRUE, plot.points = TR
 ```{r}
 ggsave(filename = paste("C:/Users/deprengm/Denver Botanic Gardens/Conservation - General/AllProjectsBySpecies/Eriogonum-brandegeei/Eriogonum-brandegeei_AnnualReports/",
                         currentyr,"_Eriogonum-brandegeei/",currentyr,"_Fig7a.jpg", sep=""),
-(plot_summs(lm1, lm18, scale = TRUE, plot.distributions = TRUE)+
+(plot_summs(lm13, scale = TRUE, plot.distributions = TRUE)+
   ggtitle("a)"))/
 (
 erbr.lms %>%
   filter(!is.na(Site)) %>%
-ggplot(  aes(vpdmax_winter, SumOfRosettes, color = Site))+
+ggplot(  aes(vpdmax_fall, SumOfRosettes, color = Site))+
   geom_point()+
   geom_smooth(method = glm,
               method.args = list(family = poisson)) +
-  xlab("Winter vpdmax")+
+  xlab("Fall vpdmax")+
   ylab("Rosettes per transect")+
   theme_bw()+
   ggtitle("b)") +
@@ -644,34 +650,34 @@ ggplot(  aes(vpdmax_summer, SumOfRosettes, color = Site))+
   geom_point()+
   geom_smooth(method = glm,
               method.args = list(family = poisson)) +
-  xlab("Summer vpdmax")+
+  xlab("Fall minimum temperature")+
   ylab("")+
   theme_bw()+
-  ggtitle("c)") ) / 
-(
-erbr.lms %>%
-  filter(!is.na(Site)) %>%
-ggplot(  aes(vpdmax_fall, SumOfRosettes, color = Site))+
-  geom_point()+
-  geom_smooth(method = glm,
-              method.args = list(family = poisson))+
-  xlab("Fall vpdmax")+
-  ylab("Rosettes per transect")+
-  theme_bw()+
-  ggtitle("d)") +
-erbr.lms %>%
-  filter(!is.na(Site)) %>%
-ggplot(  aes(tmin_fall, SumOfRosettes, color = Site))+
-  geom_point()+
-  geom_smooth(method = glm,
-              method.args = list(family = poisson))+
-  xlab("Fall tmin")+
-  ylab("")+
-  theme_bw()+
-  ggtitle("e)")
-)
+  ggtitle("c)") ) #/ 
+# (
+# erbr.lms %>%
+#   filter(!is.na(Site)) %>%
+# ggplot(  aes(vpdmax_fall, SumOfRosettes, color = Site))+
+#   geom_point()+
+#   geom_smooth(method = glm,
+#               method.args = list(family = poisson))+
+#   xlab("Fall vpdmax")+
+#   ylab("Rosettes per transect")+
+#   theme_bw()+
+#   ggtitle("d)") +
+# erbr.lms %>%
+#   filter(!is.na(Site)) %>%
+# ggplot(  aes(tmin_fall, SumOfRosettes, color = Site))+
+#   geom_point()+
+#   geom_smooth(method = glm,
+#               method.args = list(family = poisson))+
+#   xlab("Fall tmin")+
+#   ylab("")+
+#   theme_bw()+
+#   ggtitle("e)")
+# )
 ,
-width=250, height=250,units='mm', dpi=300)
+width=250, height=200,units='mm', dpi=300)
 ```
 
 
