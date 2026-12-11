@@ -918,13 +918,13 @@ just use the data downloaded for AsMi
 prism_set_dl_dir("Q:/Research/All_Projects_by_Species/PRISM_data")
 
 #Precipitation total, rain and snow
-# get_prism_monthlys(type="ppt", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
-#Maximum temperature (average)
-# get_prism_monthlys(type="tmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
-#Minimum temperature (average)
-# get_prism_monthlys(type="tmin", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
-# 
-# get_prism_monthlys(type = "vpdmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+get_prism_monthlys(type="ppt", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+# Maximum temperature (average)
+get_prism_monthlys(type="tmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+# Minimum temperature (average)
+get_prism_monthlys(type="tmin", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+
+get_prism_monthlys(type = "vpdmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
 ```
 cleanup
 ```{r}
