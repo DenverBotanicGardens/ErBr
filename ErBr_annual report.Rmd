@@ -65,7 +65,7 @@ erbr.summary <- erbr.summary[erbr.summary$Site != "Cleora",]
 erbr.summary$Site <- factor(erbr.summary$Site)
 
 erbr.summary %>%
-  filter(Year == 2020)
+  filter(Year == currentyr)
 
 # Discussion
 ### our demographic monitoring of Erbr spanning 
@@ -83,6 +83,7 @@ write.csv(tab1out[order(tab1out$Site, tab1out$Transect, tab1out$Year),],
 # Rust in how many years of the total
 # total
 length(2004:currentyr)
+length(unique(erbr.raw$Year))
 #years with rust
 table(erbr.summary$Year[erbr.summary$Rust>0], erbr.summary$Rust[erbr.summary$Rust>0])
 ```
