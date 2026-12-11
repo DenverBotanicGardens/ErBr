@@ -914,25 +914,26 @@ write.csv(erbr_yr,"Q:/Research/MEDL_folder/ErBr_yr.csv" )
 # Climate Data
 just use the data downloaded for AsMi
 ```{r}
-prism_set_dl_dir("Q:/Research/All_Projects_by_Species/Astragalus SPECIES/Astragalus_microcymbus/PRISM_asmiclimate")
-#Precipitation total, rain and snow
-get_prism_monthlys(type="ppt", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
-#Maximum temperature (average)
-get_prism_monthlys(type="tmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
-#Minimum temperature (average)
-get_prism_monthlys(type="tmin", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+prism_set_dl_dir("Q:/Research/All_Projects_by_Species/PRISM_data")
 
-get_prism_monthlys(type = "vpdmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+#Precipitation total, rain and snow
+# get_prism_monthlys(type="ppt", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+#Maximum temperature (average)
+# get_prism_monthlys(type="tmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+#Minimum temperature (average)
+# get_prism_monthlys(type="tmin", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
+# 
+# get_prism_monthlys(type = "vpdmax", mon = 1:12, keepZip = FALSE, years = (currentyr-1):currentyr)
 ```
 cleanup
 ```{r}
 
-get_prism_monthlys(type="ppt", mon = 1:7, keepZip = FALSE, years = currentyr)
-#Maximum temperature (average)
-get_prism_monthlys(type="tmax", mon = 1:7, keepZip = FALSE, years = currentyr)
-#Minimum temperature (average)
-get_prism_monthlys(type="tmin", mon = 1:7, keepZip = FALSE, years = currentyr)
-get_prism_monthlys(type="tmin", mon = 12, keepZip = FALSE, years = 2021)
+# get_prism_monthlys(type="ppt", mon = 1:7, keepZip = FALSE, years = currentyr)
+# #Maximum temperature (average)
+# get_prism_monthlys(type="tmax", mon = 1:7, keepZip = FALSE, years = currentyr)
+# #Minimum temperature (average)
+# get_prism_monthlys(type="tmin", mon = 1:7, keepZip = FALSE, years = currentyr)
+# get_prism_monthlys(type="tmin", mon = 12, keepZip = FALSE, years = 2021)
 
 ```
 
@@ -940,10 +941,10 @@ get_prism_monthlys(type="tmin", mon = 12, keepZip = FALSE, years = 2021)
 ```{r}
 erbrlatlong <- data.frame(Lat = 38.5434, Long = -105.2184)
 
-maxs <- prism_archive_subset(type = "tmax", temp_period = "monthly")
-mins <- prism_archive_subset(type = "tmin", temp_period = "monthly")
-ppt <- prism_archive_subset(type = "ppt", temp_period = "monthly")
-wvdm <- prism_archive_subset(type = "vpdmax", temp_period = "monthly")
+maxs <- prism_archive_subset(type = "tmax",resolution = "4km",  temp_period = "monthly")
+mins <- prism_archive_subset(type = "tmin",resolution = "4km",  temp_period = "monthly")
+ppt <- prism_archive_subset(type = "ppt", resolution = "4km", temp_period = "monthly")
+wvdm <- prism_archive_subset(type = "vpdmax", resolution = "4km",  temp_period = "monthly")
 length(maxs) # 490, 510
 length(mins) # 490
 length(ppt) # 490
